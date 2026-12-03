@@ -22,12 +22,13 @@ src/
 ├── layouts/
 │   └── Layout1.astro   ← único layout; importa ambos CSS, Bootstrap Icons CDN, header + footer
 ├── sections/
-│   ├── hero.astro
+│   ├── gym-tracker.astro ← marcado + estilos del tracker
 │   └── footer.astro
+├── scripts/
+│   └── gym-tracker.js  ← lógica cliente del tracker (bundled, cacheable — no volver a define:vars)
+├── data/               ← catálogo, i18n EN/ES, mapeo ejercicio → ilustración
 ├── components/
-│   ├── header.astro    ← sticky, glassmorphism, logo desde /img/logo-png-mini.avif
-│   ├── navbar.astro    ← hamburger mobile, inline desktop, Escape cierra
-│   └── mision-vision.astro
+│   └── header.astro    ← sticky, glassmorphism, toggle idioma, botón nuevo ejercicio
 └── pages/
     ├── index.astro
     └── 404.astro
@@ -78,6 +79,8 @@ Las variables semánticas derivadas (`--border-soft`, `--border-hover`, `--bg-su
 Nunca `style=""` inline en etiquetas HTML. Nunca colores hardcodeados — siempre variables CSS. Breakpoint principal: `min-width: 750px`.
 
 ## Assets
+
+Ilustraciones de ejercicios: `public/exercises/<slug>/frame-{1,2,3}.webp` (320px). Íconos de app: `public/icons/` (`pnpm icons`).
 
 Logos en `public/img/` en formato `.avif`:
 - `logo-png-mini.avif` → header (transparente, mini)

@@ -1,6 +1,6 @@
 /**
  * Resolución ejercicio → ilustración (assets @bryllim/workout-guide, CC BY-SA 4.0).
- * Frames en /public/exercises/<slug>/frame-{1,2,3}.png. Catálogo bilingüe en exercise-catalog.js.
+ * Frames en /public/exercises/<slug>/frame-{1,2,3}.webp. Catálogo bilingüe en exercise-catalog.js.
  *
  * Dos índices de resolución (cliente):
  *   1) ASSET_BY_KEY  — nombres CORTOS/legacy en español del Google Sheet: `normKey(nombre)|normKey(equipo)` → slug.

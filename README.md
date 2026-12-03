@@ -1,43 +1,36 @@
-# Astro Starter Kit: Minimal
+# MACV GYM
 
-```sh
-npm create astro@latest -- --template minimal
+App web para llevar tu rutina del gym: grupos musculares, ejercicios con ilustración animada, series, repeticiones y peso. Interfaz en inglés o español.
+
+## Cómo funciona
+
+- **Astro** genera una página estática (sin servidor propio).
+- Los datos viven en **Google Sheets**, a través de un Google Apps Script:
+  - Lectura: JSONP (evita problemas de CORS).
+  - Escritura: `POST` con una clave de escritura (se pide una vez y se guarda en el dispositivo).
+- Una copia de los datos se guarda en `localStorage`, así la app abre al instante y luego se actualiza.
+- Ilustraciones: [workout-guide](https://bryllim.github.io/workout-guide/) de Bryl Lim (CC BY-SA 4.0), en `public/exercises/<slug>/frame-{1,2,3}.webp`.
+
+## Comandos
+
+```bash
+pnpm install    # instalar dependencias
+pnpm dev        # servidor local en localhost:4321
+pnpm build      # build estático a dist/
+pnpm preview    # previsualizar el build
+pnpm icons      # regenerar íconos de la app desde scripts/icon.svg
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Estructura
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+├── layouts/Layout1.astro       ← <head>, fuentes, header + footer
+├── pages/                      ← index y 404
+├── sections/gym-tracker.astro  ← marcado y estilos del tracker
+├── scripts/gym-tracker.js      ← lógica del tracker (datos, modal, arrastrar, idioma)
+├── data/                       ← catálogo de ejercicios, textos EN/ES, mapeo a ilustraciones
+└── styles/                     ← global.css (base) + project.css (colores y tokens)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Diseño: ver [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
